@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ceremonias Holísticas · dime.charlie</title>
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --bg:        #0d0b0f;
+      --bg2:       #13101a;
+      --bg3:       #1a1525;
+      --gold:      #c9a96e;
+      --gold-light:#e2c896;
+      --purple:    #7b5ea7;
+      --purple-dim:#3d2f5a;
+      --text:      #f0ece8;
+      --muted:     #9a9099;
+      --radius:    12px;
+      --max:       900px;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Georgia', 'Times New Roman', serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── UTILITIES ──────────────────────────────────────── */
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .gold      { color: var(--gold); }
+    .muted     { color: var(--muted); font-style: italic; }
+    .center    { text-align: center; }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), #a07840);
+      color: #0d0b0f;
+      font-family: inherit;
+      font-weight: bold;
+      font-size: 1rem;
+      padding: 16px 36px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: transform .2s, box-shadow .2s;
+      text-transform: uppercase;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,169,110,.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+    }
+    .btn-outline:hover { background: rgba(201,169,110,.08); }
+
+    /* separator */
+    .sep {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 32px;
+    }
+
+    /* ─── NAV ────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 18px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(13,11,15,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,169,110,.15);
+    }
+    .nav-logo {
+      font-size: 1.1rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+    .nav-cta { font-size: .85rem; padding: 10px 22px; }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 140px 24px 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(123,94,167,.25) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 70% 80%, rgba(201,169,110,.12) 0%, transparent 60%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 780px; }
+
+    .eyebrow {
+      font-size: .8rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      line-height: 1.15;
+      font-weight: normal;
+      margin-bottom: 28px;
+      color: var(--text);
+    }
+    h1 em { color: var(--gold-light); font-style: italic; }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 44px;
+      line-height: 1.8;
+    }
+
+    .hero-tags {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-bottom: 48px;
+    }
+    .tag {
+      font-size: .78rem;
+      border: 1px solid rgba(201,169,110,.3);
+      color: var(--gold);
+      padding: 6px 16px;
+      border-radius: 50px;
+      letter-spacing: .08em;
+    }
+
+    .scroll-hint {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--muted); font-size: .75rem; letter-spacing: .15em;
+      text-transform: uppercase; animation: bounce 2s infinite;
+    }
+    .scroll-hint::after {
+      content: '↓'; font-size: 1.2rem; color: var(--gold);
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ─── SECTIONS ───────────────────────────────────────── */
+    section { padding: 100px 0; }
+    section:nth-child(even) { background: var(--bg2); }
+
+    h2 {
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      font-weight: normal;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+    h2 em { color: var(--gold-light); font-style: italic; }
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    p { margin-bottom: 16px; }
+
+    /* ─── PAIN ───────────────────────────────────────────── */
+    #pain .pain-intro {
+      font-size: 1.2rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 56px;
+    }
+    .pain-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 56px;
+    }
+    .pain-card {
+      background: var(--bg3);
+      border: 1px solid rgba(123,94,167,.2);
+      border-radius: var(--radius);
+      padding: 28px;
+      position: relative;
+    }
+    .pain-card::before {
+      content: '"';
+      font-size: 4rem;
+      color: var(--purple-dim);
+      position: absolute; top: 12px; left: 20px;
+      line-height: 1;
+      font-family: Georgia, serif;
+    }
+    .pain-card p {
+      padding-top: 20px;
+      margin: 0;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .pain-cta-text {
+      font-size: 1.25rem;
+      color: var(--text);
+      max-width: 580px;
+      margin: 0 auto 32px;
+    }
+
+    /* ─── WHAT IS ────────────────────────────────────────── */
+    #what .what-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      margin-top: 56px;
+    }
+    .what-text p { color: var(--muted); }
+    .not-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 12px;
+      margin: 24px 0;
+    }
+    .not-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: .95rem;
+    }
+    .not-list li .icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+    .not-list .yes { color: var(--gold-light); }
+    .not-list .no  { color: var(--muted); text-decoration: line-through; }
+
+    .what-visual {
+      background: var(--bg3);
+      border: 1px solid rgba(201,169,110,.15);
+      border-radius: 20px;
+      padding: 44px 36px;
+      text-align: center;
+    }
+    .glyph {
+      font-size: 3.5rem; margin-bottom: 20px;
+      display: block;
+    }
+    .what-visual blockquote {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--gold-light);
+      line-height: 1.6;
+      border: none;
+      padding: 0;
+    }
+
+    /* ─── FOR WHOM ───────────────────────────────────────── */
+    #whom .whom-intro {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 580px; margin: 0 auto 52px;
+    }
+    .whom-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .whom-card {
+      background: var(--bg3);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      border-top: 2px solid var(--purple);
+      transition: transform .2s;
+    }
+    .whom-card:hover { transform: translateY(-4px); }
+    .whom-card .icon { font-size: 1.8rem; margin-bottom: 14px; }
+    .whom-card p { color: var(--muted); font-size: .9rem; margin: 0; }
+
+    /* ─── BENEFITS ───────────────────────────────────────── */
+    #benefits {
+      background: linear-gradient(160deg, var(--bg2) 0%, var(--bg3) 100%);
+    }
+    .benefits-intro { font-size: 1.1rem; color: var(--muted); max-width: 600px; margin: 0 auto 52px; }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .benefit {
+      background: rgba(201,169,110,.05);
+      border: 1px solid rgba(201,169,110,.12);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      transition: background .2s;
+    }
+    .benefit:hover { background: rgba(201,169,110,.1); }
+    .benefit .icon { font-size: 2rem; margin-bottom: 16px; }
+    .benefit h3 { color: var(--text); margin-bottom: 8px; }
+    .benefit p { color: var(--muted); font-size: .9rem; margin: 0; }
+
+    /* ─── HOW ────────────────────────────────────────────── */
+    #how { background: var(--bg); }
+    .how-steps {
+      display: flex; flex-direction: column; gap: 0;
+      margin-top: 52px;
+      position: relative;
+    }
+    .how-steps::before {
+      content: '';
+      position: absolute;
+      left: 28px; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--purple-dim), transparent);
+    }
+    .step {
+      display: flex; gap: 28px;
+      padding: 0 0 48px 0;
+      position: relative;
+    }
+    .step-num {
+      width: 56px; height: 56px; flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--purple-dim);
+      border: 2px solid var(--purple);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: var(--gold); font-style: italic;
+      position: relative; z-index: 1;
+    }
+    .step-body h3 { color: var(--text); margin-bottom: 6px; }
+    .step-body p { color: var(--muted); font-size: .95rem; margin: 0; }
+
+    /* ─── TESTIMONIALS ───────────────────────────────────── */
+    #testimonials { background: var(--bg2); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 52px;
+    }
+    .testi {
+      background: var(--bg3);
+      border-radius: var(--radius);
+      padding: 32px;
+      border-left: 3px solid var(--gold);
+    }
+    .testi p {
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: .95rem;
+    }
+    .testi-author { font-size: .85rem; color: var(--gold); letter-spacing: .08em; }
+
+    /* ─── REGISTER ───────────────────────────────────────── */
+    #registro {
+      background: linear-gradient(160deg, #160e26 0%, #0d0b0f 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    #registro::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(123,94,167,.15), transparent);
+    }
+    .register-wrap {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .register-copy .promise {
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--gold-light);
+      margin-bottom: 28px;
+      line-height: 1.4;
+    }
+    .register-copy ul {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 12px;
+      margin-bottom: 28px;
+    }
+    .register-copy ul li {
+      display: flex; align-items: flex-start; gap: 10px;
+      color: var(--muted); font-size: .95rem;
+    }
+    .register-copy ul li::before { content: '✦'; color: var(--gold); flex-shrink: 0; }
+
+    .form-card {
+      background: var(--bg2);
+      border: 1px solid rgba(201,169,110,.2);
+      border-radius: 20px;
+      padding: 44px 36px;
+    }
+    .form-card h3 { color: var(--text); font-size: 1.3rem; margin-bottom: 28px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid rgba(201,169,110,.15);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: .95rem;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group select { cursor: pointer; }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-group select option { background: var(--bg3); }
+    .form-card .btn { width: 100%; text-align: center; margin-top: 8px; }
+    .form-note { font-size: .78rem; color: var(--muted); text-align: center; margin-top: 12px; }
+
+    /* ─── FAQ ────────────────────────────────────────────── */
+    #faq { background: var(--bg); }
+    .faq-list { max-width: 680px; margin: 52px auto 0; }
+    .faq-item {
+      border-bottom: 1px solid rgba(201,169,110,.12);
+      padding: 24px 0;
+    }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; gap: 16px;
+    }
+    .faq-q span { font-size: 1rem; color: var(--text); }
+    .faq-icon { color: var(--gold); font-size: 1.2rem; transition: transform .3s; flex-shrink: 0; }
+    .faq-a {
+      color: var(--muted);
+      font-size: .95rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .3s;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding-top: 14px; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid rgba(201,169,110,.1);
+      padding: 48px 24px;
+      text-align: center;
+    }
+    footer .logo { font-size: 1.4rem; color: var(--gold); letter-spacing: .25em; margin-bottom: 12px; }
+    footer p { color: var(--muted); font-size: .85rem; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 768px) {
+      #what .what-grid,
+      .register-wrap { grid-template-columns: 1fr; gap: 40px; }
+      .how-steps::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">dime.charlie</span>
+  <a href="#registro" class="btn btn-outline nav-cta">Quiero mi lugar</a>
+</nav>
+
+<!-- ═══════════════════════════════════════ HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Ceremonias Holísticas · dime.charlie</span>
+
+    <h1>
+      Hay cosas que el tiempo no cierra.<br>
+      <em>Las ceremonias, sí.</em>
+    </h1>
+
+    <p class="hero-sub">
+      Ya sea que necesites soltar algo que ya no quieres cargar,
+      o celebrar un momento que merece ser vivido de verdad —
+      este espacio fue creado para ti. No para aprender. No para hablar.
+      Para vivir algo real.
+    </p>
+
+    <div class="hero-tags">
+      <span class="tag">Cierre de ciclos</span>
+      <span class="tag">Liberación emocional</span>
+      <span class="tag">Transformación consciente</span>
+      <span class="tag">Celebración consciente</span>
+      <span class="tag">Espacio seguro</span>
+    </div>
+
+    <a href="#registro" class="btn">Quiero cerrar este ciclo</a>
+  </div>
+  <div class="scroll-hint">Seguir</div>
+</section>
+
+<!-- ═══════════════════════════════════════ PAIN -->
+<section id="pain">
+  <div class="container center">
+    <div class="sep"></div>
+    <h2>¿Te suena <em>familiar</em>?</h2>
+    <p class="pain-intro">
+      No siempre podemos nombrar lo que sentimos. Pero el cuerpo lo sabe.
+    </p>
+
+    <div class="pain-list">
+      <div class="pain-card">
+        <p>Sé que tengo que soltar esto… pero no sé cómo hacerlo de verdad.</p>
+      </div>
+      <div class="pain-card">
+        <p>Intento seguir adelante pero sigo cargando lo mismo.</p>
+      </div>
+      <div class="pain-card">
+        <p>Algo importante pasó en mi vida y no quiero que pase desapercibido.</p>
+      </div>
+      <div class="pain-card">
+        <p>Tengo emociones acumuladas que no he podido expresar.</p>
+      </div>
+      <div class="pain-card">
+        <p>No encuentro espacios donde realmente sentirme sostenida.</p>
+      </div>
+      <div class="pain-card">
+        <p>¿Y si me enfrento a algo que no sé manejar?</p>
+      </div>
+    </div>
+
+    <p class="pain-cta-text">
+      No todo se resuelve pensando.<br>
+      Hay momentos que necesitan ser <em class="gold">vividos</em>, no ignorados.
+    </p>
+    <a href="#registro" class="btn">Sí, necesito esto</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ WHAT IS -->
+<section id="what">
+  <div class="container">
+    <div class="center">
+      <div class="sep"></div>
+      <h2>Esto no es terapia.<br>No es un taller.<br><em>Es una experiencia.</em></h2>
+    </div>
+
+    <div class="what-grid">
+      <div class="what-text">
+        <p style="color: var(--text); font-size: 1.05rem;">
+          Las ceremonias holísticas de dime.charlie son espacios diseñados
+          para acompañar momentos de quiebre, transición y transformación personal.
+        </p>
+        <p>
+          No vienes a aprender conceptos. No vienes a que te expliquen qué te pasa.
+          Vienes a vivir algo que tu interior ya sabe que necesita.
+        </p>
+        <ul class="not-list">
+          <li>
+            <span class="icon no">✗</span>
+            <span class="no">Una charla espiritual genérica</span>
+          </li>
+          <li>
+            <span class="icon no">✗</span>
+            <span class="no">Una terapia o sesión de coaching</span>
+          </li>
+          <li>
+            <span class="icon no">✗</span>
+            <span class="no">Un ritual bonito sin profundidad real</span>
+          </li>
+          <li>
+            <span class="icon yes">✦</span>
+            <span>Un punto de quiebre emocional y energético</span>
+          </li>
+          <li>
+            <span class="icon yes">✦</span>
+            <span>Un espacio seguro para sentir lo que aún no has soltado</span>
+          </li>
+          <li>
+            <span class="icon yes">✦</span>
+            <span>Una decisión consciente de dejar de cargar</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="what-visual">
+        <span class="glyph">◈</span>
+        <blockquote>
+          "No se trata de olvidar…<br>
+          se trata de dejar de cargar."
+        </blockquote>
+        <br>
+        <p style="color: var(--muted); font-size: .9rem; margin: 0;">
+          Soltar no es automático.<br>Es una decisión acompañada.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ FOR WHOM -->
+<section id="whom">
+  <div class="container center">
+    <div class="sep"></div>
+    <h2>¿Para <em>quién</em> es esto?</h2>
+    <p class="whom-intro">
+      Para personas en momentos de cambio que no quieren dejar pasar algo importante
+      de forma automática.
+    </p>
+
+    <div class="whom-cards">
+      <div class="whom-card">
+        <div class="icon">🌑</div>
+        <h3>Cierre de relaciones</h3>
+        <p>Estás cerrando un vínculo y necesitas hacerlo con consciencia, no con dolor acumulado.</p>
+      </div>
+      <div class="whom-card">
+        <div class="icon">🌿</div>
+        <h3>Transformación personal</h3>
+        <p>Estás en proceso de cambio profundo y quieres un momento que lo marque de verdad.</p>
+      </div>
+      <div class="whom-card">
+        <div class="icon">🌟</div>
+        <h3>Años significativos</h3>
+        <p>Cumples 30, 40 o 50 y quieres que ese momento sea una celebración real, no solo una fecha en el calendario.</p>
+      </div>
+      <div class="whom-card">
+        <div class="icon">🌸</div>
+        <h3>Grupos pequeños</h3>
+        <p>Con amigas o pareja, buscando una experiencia consciente y auténtica juntos.</p>
+      </div>
+      <div class="whom-card">
+        <div class="icon">🕊</div>
+        <h3>Necesidad de soltar</h3>
+        <p>Sientes que tienes algo para dejar ir pero no has encontrado el cómo ni el dónde.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ BENEFITS -->
+<section id="benefits">
+  <div class="container center">
+    <div class="sep"></div>
+    <h2>Lo que vas a sentir<br><em>después</em></h2>
+    <p class="benefits-intro">
+      No es solo "sentirse bien". Es algo más concreto, más real.
+    </p>
+
+    <div class="benefits-grid">
+      <div class="benefit">
+        <div class="icon">✦</div>
+        <h3>Cierre real</h3>
+        <p>Sientes que algo verdaderamente cambió adentro. No solo en la mente.</p>
+      </div>
+      <div class="benefit">
+        <div class="icon">☽</div>
+        <h3>Liviandad</h3>
+        <p>Esa carga que venías cargando empieza a pesar diferente.</p>
+      </div>
+      <div class="benefit">
+        <div class="icon">◎</div>
+        <h3>Claridad interna</h3>
+        <p>Mayor claridad sobre lo que estás viviendo y hacia dónde quieres ir.</p>
+      </div>
+      <div class="benefit">
+        <div class="icon">∞</div>
+        <h3>Reconexión</h3>
+        <p>Vuelves a conectar con tu propia energía desde un lugar nuevo.</p>
+      </div>
+      <div class="benefit">
+        <div class="icon">◈</div>
+        <h3>Punto de quiebre</h3>
+        <p>No como metáfora. Como experiencia real que divide el antes y el después.</p>
+      </div>
+      <div class="benefit">
+        <div class="icon">🕊</div>
+        <h3>Espacio sostenido</h3>
+        <p>Por primera vez, un espacio donde no necesitas ser fuerte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ HOW -->
+<section id="how">
+  <div class="container">
+    <div class="center">
+      <div class="sep"></div>
+      <h2>¿Cómo <em>funciona</em>?</h2>
+    </div>
+
+    <div class="how-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Registra tu interés</h3>
+            <p>Completa el formulario con tus datos y cuéntanos brevemente qué momento estás atravesando. Sin compromiso todavía.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Conversamos</h3>
+          <p>Charlie se contacta contigo para entender tu situación, resolver dudas y asegurarse de que la ceremonia sea lo que realmente necesitas.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Elige tu ceremonia</h3>
+          <p>Individual, grupal, presencial en Colombia o 100% virtual para cualquier parte del mundo. Diseñamos la experiencia que se ajusta a tu momento y necesidad específica.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Vives el punto de quiebre</h3>
+          <p>La ceremonia ocurre. Y algo cambia. No en teoría. Adentro.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container center">
+    <div class="sep"></div>
+    <h2>Lo que dicen quienes<br><em>ya vivieron esto</em></h2>
+
+    <div class="testi-grid">
+      <div class="testi">
+        <p>"Llevaba meses sin poder cerrar esa relación en serio. La ceremonia fue el primer momento en que sentí que algo realmente se movió adentro. No sé cómo explicarlo, pero era lo que necesitaba."</p>
+        <span class="testi-author">— Valentina, 34 años</span>
+      </div>
+      <div class="testi">
+        <p>"Fui con mucho miedo de abrirme. Salí sintiéndome más liviana que en años. Charlie crea un espacio donde uno no necesita ser fuerte. Simplemente ser."</p>
+        <span class="testi-author">— Martina, 41 años</span>
+      </div>
+      <div class="testi">
+        <p>"Mis 40 merecían ser marcados de una forma diferente. La ceremonia fue exactamente eso: un antes y un después. Todavía lo siento."</p>
+        <span class="testi-author">— Roberto, 40 años</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ REGISTER -->
+<section id="registro">
+  <div class="container">
+    <div class="register-wrap">
+      <div class="register-copy">
+        <div class="sep" style="margin: 0 0 32px;"></div>
+        <h2>Estás listo/a para<br><em>dejar de cargar.</em></h2>
+        <p class="promise">
+          "Si sientes que necesitas cerrar algo…<br>este espacio es para ti."
+        </p>
+        <p style="color: var(--muted);">
+          Completa el formulario y Charlie te contacta personalmente para
+          acompañarte a elegir la experiencia que necesitas.
+        </p>
+        <ul>
+          <li>Sin compromiso de compra inmediata</li>
+          <li>Respuesta en menos de 24 horas</li>
+          <li>Modalidad individual o grupal</li>
+          <li>Presencial en Colombia o virtual desde cualquier lugar</li>
+        </ul>
+        <p style="color: var(--muted); font-style: italic; font-size: .9rem;">
+          "Hay cosas que no se cierran con tiempo…<br>se cierran con decisión."
+        </p>
+      </div>
+
+      <div class="form-card">
+        <h3>Quiero mi lugar en la ceremonia</h3>
+        <form id="form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" placeholder="Tu nombre" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="tu@email.com" required />
+          </div>
+          <div class="form-group">
+            <label>WhatsApp (opcional)</label>
+            <input type="tel" placeholder="+57 300 000 0000" />
+          </div>
+          <div class="form-group">
+            <label>¿Qué momento estás atravesando?</label>
+            <select required>
+              <option value="" disabled selected>Selecciona una opción</option>
+              <option>Cierre de relación</option>
+              <option>Transformación personal</option>
+              <option>Año significativo (30, 40, 50)</option>
+              <option>Experiencia grupal (amigas, pareja)</option>
+              <option>Necesito soltar algo, no sé bien qué</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>¿Quieres contarnos algo más? (opcional)</label>
+            <textarea placeholder="Cuéntanos brevemente qué estás viviendo…"></textarea>
+          </div>
+          <button type="submit" class="btn">Quiero cerrar este ciclo</button>
+          <p class="form-note">Tu información es privada y confidencial. 🔒</p>
+        </form>
+
+        <div id="success" style="display:none; text-align:center; padding: 40px 0;">
+          <div style="font-size: 2.5rem; margin-bottom: 16px;">◈</div>
+          <h3 style="color: var(--gold-light); margin-bottom: 12px;">¡Gracias por dar el primer paso!</h3>
+          <p style="color: var(--muted);">Charlie te escribirá en menos de 24 horas para acompañarte desde aquí.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ FAQ -->
+<section id="faq">
+  <div class="container center">
+    <div class="sep"></div>
+    <h2>Preguntas <em>frecuentes</em></h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>¿Necesito tener experiencia en espiritualidad o ceremonias?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+          No. Las ceremonias están diseñadas para personas que sienten que necesitan vivir algo significativo, independientemente de su background espiritual. Lo único que se necesita es disposición a estar presente.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>¿Qué pasa si me abro emocionalmente y no sé manejarlo?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+          Ese miedo es completamente válido. Charlie crea un espacio sostenido y seguro donde estar vulnerable no es un riesgo, es parte del proceso. No estás solo/a en ningún momento.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>¿Las ceremonias son presenciales o virtuales?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+          Ambas opciones están disponibles. Charlie está en Colombia y ofrece ceremonias presenciales allí, y también sesiones 100% virtuales para cualquier país de Latinoamérica. Luego de tu registro lo coordinamos juntos.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>¿Puedo venir con otras personas?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+          Sí. Hay ceremonias individuales y para grupos pequeños (amigas, parejas, grupos de 3 a 8 personas). En el formulario puedes indicar si es para grupo y lo coordinamos juntos.
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>¿Cuánto dura y cuánto cuesta?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+          La duración y el valor varían según la modalidad y el diseño de la ceremonia. Te damos todos los detalles después de la conversación inicial, sin compromiso.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ FOOTER -->
+<footer>
+  <p class="logo">dime.charlie</p>
+  <p>Ceremonias Holísticas · Cierre de ciclos · Transformación consciente</p>
+  <br>
+  <p style="font-size:.75rem;">© 2025 dime.charlie · Todos los derechos reservados</p>
+</footer>
+
+<script>
+  /* FAQ accordion */
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  /* Form submit */
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+  }
+
+  /* Intersection Observer – fade-in on scroll */
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    }),
+    { threshold: 0.1 }
+  );
+
+  document.querySelectorAll(
+    '.pain-card, .whom-card, .benefit, .testi, .step'
+  ).forEach(el => {
+    el.style.cssText += 'opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease;';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
